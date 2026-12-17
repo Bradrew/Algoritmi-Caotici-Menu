@@ -1,228 +1,982 @@
+/* ========================================
+   DESIGN TOKENS — single source of truth
+   for the restaurant's color palette.
+   ======================================== */
+:root {
+    --red: #EC4159;
+    --red-dark: #d6334b;
+    --blue: #1C4F7F;
+    --teal: #46A5C9;
+    --yellow: #F4A83E;
+    --cream: #FBE5BE;
+    --tan: #e0c097;
+    --tan-dark: #d4b48f;
+    --ink: #333;
+    --ink-soft: #666;
+    --radius-card: 15px;
+    --radius-pill: 25px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 25px rgba(28,79,127,0.25);
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-  font-family: 'Courier', monospace;
-  background-color: #FBE5BE;
-  margin: 0;
-  padding: 0;
-  color: #333;
+    font-family: var(--font-mono);
+    background-color: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-header {
-  text-align: center;
-  padding: 20px;
-  background-color: #e0c097;
+/* Visible keyboard focus everywhere (accessibility) */
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 2em;
-  color: #EC4159;
+/* ========================================
+   NAVIGATION BAR
+   ======================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: none; /* toggled by JS; keeps CSS in charge of layout */
+    background: var(--cream);
+    box-shadow: var(--shadow-md);
+}
+
+.navbar.visible { display: block; }
+
+.nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    gap: 12px;
+}
+
+.nav-brand {
+    font-weight: bold;
+    color: var(--red);
+    font-size: 1.1em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-buttons { display: flex; gap: 10px; }
+
+.nav-btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-btn.veg { background: var(--teal); color: white; }
+.nav-btn.meat { background: var(--red); color: white; }
+.nav-btn.back { background: var(--blue); color: white; }
+.nav-btn.roulette { background: var(--yellow); color: var(--blue); font-weight: bold; }
+
+.nav-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+/* ========================================
+   MOBILE MENU OVERLAY
+   ======================================== */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,79,127,0.95);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobile-overlay.open { display: flex; }
+
+.mobile-card {
+    position: relative;
+    background: var(--cream);
+    padding: 40px;
+    border-radius: 20px;
+    min-width: 300px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.mobile-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.mobile-btn {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.1em;
+}
+
+.mobile-btn.veg { background: var(--teal); color: white; }
+.mobile-btn.meat { background: var(--red); color: white; }
+.mobile-btn.back { background: var(--blue); color: white; }
+.mobile-btn.roulette { background: var(--yellow); color: var(--blue); font-weight: bold; }
+
+/* ========================================
+   HEADER — with Lorenz attractor canvas
+   ======================================== */
+.site-header {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--tan) 0%, var(--tan-dark) 100%);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Lorenz attractor panel — standalone, below the title, outside the
+   story-boxes group. Unlabeled on purpose: it speaks for itself. */
+.lorenz-panel {
+    max-width: 560px;
+    margin: 0 auto 30px;
+}
+
+#lorenz-canvas {
+    display: block;
+    width: 100%;
+    height: 260px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(28,79,127,0.10) 0%, rgba(236,65,89,0.08) 100%);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-content { position: relative; z-index: 1; }
+
+.site-header h1 {
+    margin: 0;
+    font-size: clamp(1.8em, 4vw, 2.5em);
+    color: var(--red);
+    text-shadow: 0 1px 0 rgba(251,229,190,0.8);
 }
 
 .subtitle {
-  font-style: italic;
-  color: #555;
+    font-style: italic;
+    color: #555;
+    margin-top: 8px;
+    font-size: 0.9em;
 }
 
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 20px;
-  color: #1C4F7F;
-  font-style: bold; 
+/* Mobile hamburger button (shown by media query below) */
+#hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: var(--blue);
+    cursor: pointer;
+    margin-top: 15px;
 }
 
-.menu {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease; 
+/* ========================================
+   SELECTION PAGE
+   ======================================== */
+.selection-page {
+    position: relative;
+    padding: 40px 20px 60px;
 }
 
-.menu-visible {
+.selection-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.selection-card {
+    flex: 1;
+    min-width: 280px;
+    border: none;
+    font-family: inherit;
+    max-width: 45%;
+    padding: 40px 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.selection-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(28,79,127,0.25);
+}
+
+/* Card gradients - theme colors */
+.selection-card.veg { background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%); }
+.selection-card.meat { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); }
+
+.selection-card h3, .selection-card p { color: white; }
+
+.selection-card h3 {
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* ========================================
+   RESTAURANT DESCRIPTION BOXES
+   ======================================== */
+.restaurant-desc {
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.6);
+    border-radius: var(--radius-card);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.color-box {
+    display: inline-block;
+    vertical-align: top;
+    padding: 1rem 1.4rem;
+    margin: 1.5rem;
+    max-width: 420px;
+    text-align: left;
+    border: 6px solid currentColor;
+    border-radius: 12px;
+    font-size: 0.85em;
+}
+
+.color-box h3 { margin-bottom: 0.5rem; }
+
+.color-red { color: var(--red); }
+.color-blue { color: var(--teal); }
+.color-yellow { color: var(--yellow); }
+
+.view-menu-btn {
+    margin-top: 20px;
+    padding: 14px 32px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(236,65,89,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.view-menu-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236,65,89,0.5);
+}
+
+/* ========================================
+   SELECTION HERO
+   ======================================== */
+.selection-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,248,240,0.95) 100%);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 30px;
     opacity: 1;
-    transform: translateY(0); 
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.menu-content {
-    display: none; 
-    padding: 10px;
-    border-left: 2px solid #ccc;
+.selection-hero h2 {
+    font-size: clamp(1.8em, 5vw, 2.8em);
+    color: var(--blue);
+    margin-bottom: 15px;
 }
 
-.menu-section.active .menu-content {
-    display: block;
+.hero-tagline {
+    font-size: 1.1em;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.hero-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.selection-hero.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* "Feed Me" roulette button on the selection page */
+.feed-me-btn {
+    margin-top: 35px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--yellow) 0%, var(--red) 100%);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(244,168,62,0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feed-me-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 30px rgba(236,65,89,0.4);
+}
+
+/* ========================================
+   FEED ME ROULETTE OVERLAY
+   ======================================== */
+.roulette-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,79,127,0.92);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.roulette-overlay[hidden] { display: none; }
+
+.roulette-card {
+    background: var(--cream);
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.roulette-kicker {
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.roulette-name {
+    font-size: clamp(1.4em, 5vw, 2.2em);
+    font-weight: bold;
+    color: var(--blue);
+    min-height: 1.4em;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+}
+
+.roulette-name.spinning { color: var(--red); }
+
+.roulette-name.revealed {
+    color: var(--red);
+    animation: pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.roulette-category {
+    color: var(--teal);
+    font-weight: bold;
+    margin-bottom: 15px;
+    min-height: 1.2em;
+}
+
+.roulette-details { margin-top: 10px; }
+
+.roulette-img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 15px;
+}
+
+.roulette-desc {
+    color: var(--ink-soft);
+    font-size: 0.95em;
+    margin-bottom: 20px;
+}
+
+.roulette-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.roulette-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.roulette-btn:hover { transform: translateY(-2px); }
+.roulette-btn.go { background: var(--red); color: white; font-weight: bold; }
+.roulette-btn.again { background: var(--yellow); color: var(--blue); font-weight: bold; }
+.roulette-btn.close { background: var(--blue); color: white; }
+
+/* ========================================
+   MENU DROPDOWNS
+   ======================================== */
+.menu-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: none; /* toggled by JS */
+}
+
+.menu-container.visible { display: block; }
+
+.menu-title {
+    text-align: center;
+    margin: 20px 0 40px;
+    color: var(--blue);
 }
 
 .menu-section {
-  margin-bottom: 40px;
-}
-
-.menu-section h2 {
-  border-bottom: 4px solid #1C4F7F;
-  padding-bottom: 5px;
-  margin-bottom: 15px;
-}
-
-.menu-item {
-  margin-bottom: 20px;
-}
-
-.menu-image {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin-top: 8px;
+    margin-bottom: 35px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .menu-header {
     cursor: pointer;
-    /* background-color: #46A5C9; */
-    padding: 12px;
-    border-radius: 5px;
-    border: 4px solid #46A5C9;
+    padding: 18px 20px;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: background-color 0.3s ease;
+    background-color: rgba(255,255,255,0.8);
+    border: 3px solid var(--teal);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .menu-header:hover {
     background-color: #e0e0ee;
+    transform: translateX(5px);
+    box-shadow: var(--shadow-md);
 }
 
-.menu-header:after {
-    content: "▼";
-    font-size: 1.2em; 
-    transition: transform 0.3s ease; 
-    color: #46A5C9;
+.menu-header h3 { margin: 0; color: var(--blue); }
+
+.menu-header .chevron { transition: transform 0.3s ease; }
+.menu-section.active .menu-header .chevron { transform: rotate(180deg); }
+
+.menu-content {
+    display: none;
+    padding: 15px 0;
+    border-left: 3px solid var(--teal);
+    background-color: rgba(255,255,255,0.5);
+    border-radius: 0 12px 12px 0;
 }
 
-.menu-section.menu-section.active .menu-header:after {
-    transform: rotate(-180deg); 
+.menu-section.active .menu-content {
+    display: block;
+    animation: slideDown 0.3s ease;
 }
 
-img {
-    max-width: 100%; 
-    height: auto; 
-    border-radius: 8px; 
-    display: block; 
-    margin: 10px auto; 
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.description-container {
-    max-width: 800px;
-    margin: 0 auto; 
-    padding: 2rem; 
-    text-align: center; 
-
-    margin-left: 8%; 
-    margin-right: 8%; 
-
-    margin-top: 12px; 
-    margin-bottom: 12px; 
+/* Coming Soon category — de-emphasized so it doesn't read as a live menu */
+.menu-section.coming-soon .menu-header {
+    border-style: dashed;
+    border-color: var(--yellow);
+    opacity: 0.75;
 }
 
-.color-box {
-    display: inline-block; 
-    padding: 0.5rem 1rem; 
-    margin: 1.5rem; 
-    border: 8px solid currentColor; 
-    border-radius: 10px; 
-
-    opacity: 0; 
-    transition: opacity 0.8s ease; 
+.coming-soon-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--blue);
+    font-size: 0.7em;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 10px;
+    vertical-align: middle;
 }
 
-.color-red {
-    color: #EC4159; 
+/* ========================================
+   MENU ITEM CARDS
+   ======================================== */
+.menu-item-card {
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    border-left: 4px solid var(--teal);
+    scroll-margin-top: 80px; /* keep dish visible below sticky navbar when jumped to */
 }
 
-.color-blue {
-    color: #46A5C9;
+.menu-item-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-lg);
 }
 
-.color-yellow {
-    color: #F4A83E;
+/* Highlight pulse when the roulette takes you to a dish */
+.menu-item-card.highlighted {
+    animation: highlightPulse 1.2s ease 2;
 }
 
-.page-with-stripes {
-    position: relative; 
-    overflow: hidden; 
+@keyframes highlightPulse {
+    0%, 100% { box-shadow: var(--shadow-sm); }
+    50% { box-shadow: 0 0 0 5px rgba(244,168,62,0.65), var(--shadow-lg); }
 }
 
-.page-with-stripes::before {
-  background: repeating-linear-gradient(
-    to bottom,
-    red 0 33.33%,
-    green 33.33% 66.66%,
-    blue 66.66% 100%
-  );
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-.page-with-stripes::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 30px;
-  background: linear-gradient(to bottom, red, orange, yellow);
-  z-index: -1;
+.item-name { font-size: 1.3em; font-weight: bold; color: var(--blue); }
+.item-price { color: var(--red); font-weight: 600; white-space: nowrap; }
+.item-desc { font-size: 0.95em; color: var(--ink-soft); line-height: 1.6; margin-top: 12px; }
+
+/* Spice indicators */
+.spice-level {
+    font-size: 0.72em;
+    margin-left: 8px;
+    white-space: nowrap;
+    vertical-align: middle;
 }
 
-.page-with-stripes::before {
-  left: 0;
-}
-
-.page-with-stripes::after {
-  right: 0;
-}
-
-.restaurant-description{
-    position: relative;
-    padding: 40px 20px;
+.spice-legend {
     text-align: center;
-    background: #fff8f0;
-    border-bottom: 2px solid #eee;
-    font-size: 1.2em;
-    transition: transform 0.6s ease, opacity 0.6s ease;
+    color: var(--ink-soft);
+    font-size: 0.85em;
+    margin: -28px 0 34px;
 }
 
-.menu-container {
-    padding: 20px; 
+.spice-inline {
+    color: var(--red);
+    font-size: 1.05em;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
 }
 
-.view-menu{
-    margin-top: 10px; 
-    padding: 8px 16px; 
-    background-color: #E67E22;
-    color: white; 
+/* Uniform image boxes - every dish photo renders at the same size
+   regardless of portrait/landscape orientation. object-fit:cover crops
+   photos to a 4:3 box so no aspect ratio ever breaks the layout. */
+.menu-image {
+    display: block;
+    width: 100%;
+    height: 260px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ========================================
+   BACK BUTTON (rendered by JS)
+   ======================================== */
+.go-back-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 30px;
+    background: var(--blue);
+    color: white;
     border: none;
-    border-radius: 4px; 
-    cursor: pointer; 
-    transition: background-color 0.3s ease; 
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.2s ease;
 }
 
-.view-menu:hover {
-    background-color: #D35400;
+.go-back-btn:hover { transform: translateY(-2px); }
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.site-footer {
+    text-align: center;
+    color: var(--blue);
+    font-size: 0.8em;
+    padding: 20px;
+    background-color: var(--tan);
 }
 
-.item-name {
-    font-size: 1.4em; 
-    font-weight: bold; 
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .selection-card { max-width: 100%; }
+    .site-header h1 { font-size: 1.6em; }
+
+    /* Show hamburger button on mobile */
+    #hamburger { display: inline-block; }
+
+    /* Hide desktop nav buttons, rely on mobile overlay */
+    .nav-buttons { display: none; }
+
+    .color-box { margin: 0.8rem 0; max-width: 100%; }
+
+    .nav-brand { font-size: 0.95em; }
 }
 
-.item-price {
-    font-style: italic; 
-    float: right; 
+/* Respect users who prefer reduced motion: kill animations,
+   the Lorenz canvas draws a static attractor instead. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ========================================
+   WINE PAIRING
+   ======================================== */
+.item-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.item-desc {
-    font-size: 1.0em; 
+.wine-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05em;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 8px;
+    transition: transform 0.15s ease, background 0.15s ease;
 }
 
-footer {
-  text-align: center;
-  color: #1C4F7F;
-  font-size: 0.8em;
-  padding: 10px;
-  background-color: #e0c097;
+.wine-btn:hover {
+    transform: scale(1.3) rotate(-8deg);
+    background: rgba(244, 168, 62, 0.2);
+}
+
+.wine-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.pairing-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 79, 127, 0.92);
+    z-index: 1001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.pairing-overlay[hidden] { display: none; }
+
+.pairing-card {
+    background: var(--cream);
+    padding: 30px 28px 26px;
+    border-radius: 20px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pairing-source {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.pairing-dish {
+    color: var(--blue);
+    font-size: 1.35em;
+    margin-bottom: 18px;
+    word-wrap: break-word;
+}
+
+.pairing-body {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.wine-chip {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    font-size: 0.75em;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--blue);
+}
+
+.wine-chip[data-type="red"] { background: #8e2438; }
+.wine-chip[data-type="white"] { background: #c9a227; color: var(--ink); }
+.wine-chip[data-type="rose"] { background: #e07a8f; }
+.wine-chip[data-type="sparkling"] { background: var(--teal); }
+.wine-chip[data-type="non-alcoholic"] { background: var(--ink-soft); }
+
+.pairing-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.pairing-spoof {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+}
+
+.pairing-note {
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 0.95em;
+}
+
+.pairing-close {
+    margin-top: 22px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 1em;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.pairing-close:hover { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+    .pairing-card { animation: none; }
+    .wine-btn:hover, .pairing-close:hover { transform: none; }
+}
+
+/* ========================================
+   EASTER EGGS
+   ======================================== */
+
+/* --- Petting the Lorenz attractor --- */
+#lorenz-canvas { cursor: pointer; }
+
+#lorenz-canvas.petted {
+    animation: pettedGlow 0.9s ease;
+}
+
+@keyframes pettedGlow {
+    0%, 100% { box-shadow: var(--shadow-sm); }
+    50% { box-shadow: 0 0 0 6px rgba(244, 168, 62, 0.55), var(--shadow-lg); }
+}
+
+/* --- Tiny toast (shared helper; currently used by the cat egg) --- */
+.toast {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translate(-50%, 16px);
+    background: var(--blue);
+    color: var(--cream);
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1200;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* --- Pango approves (roulette, from the 3rd spin of the visit on) --- */
+.pango-approval {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--tan-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pango-approval[hidden] { display: none; }
+
+.pango-approval.approve-pop {
+    animation: pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pango-approval-cat {
+    display: inline-flex;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+.pango-approval-cat svg { width: 30px; height: 32px; }
+
+.pango-verdict {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.9em;
+    text-align: left;
+}
+
+/* --- Pango's Special (secret #pango route) --- */
+#pango-page { display: none; }
+
+.pango-page { padding: 50px 20px 70px; }
+
+.pango-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: var(--radius-card);
+    border-left: 4px solid var(--yellow);
+    box-shadow: var(--shadow-md);
+    padding: 42px 32px;
+    text-align: center;
+}
+
+.pango-kicker {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.pango-art { color: var(--blue); margin-bottom: 8px; }
+
+.pango-art svg {
+    width: 160px;
+    height: 168px;
+    animation: pangoFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes pangoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.pango-dish-name { color: var(--blue); font-size: 1.9em; margin-bottom: 6px; }
+
+.pango-price { color: var(--red); font-weight: 600; margin-bottom: 20px; }
+
+.pango-desc {
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* --- Footer refund policy --- */
+#footer-refunds {
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+#footer-refunds:hover { text-decoration: underline dotted; }
+
+.refund-policy {
+    max-width: 560px;
+    margin: 14px auto 0;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px dashed var(--blue);
+    border-radius: 12px;
+    padding: 18px 24px;
+    animation: slideDown 0.3s ease;
+}
+
+.refund-policy[hidden] { display: none; }
+
+.refund-title {
+    font-weight: bold;
+    color: var(--blue);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.refund-policy ul { list-style: none; }
+
+.refund-policy li {
+    margin: 7px 0;
+    padding-left: 1.6em;
+    position: relative;
+    font-size: 0.95em;
+}
+
+.refund-policy li::before {
+    content: "—";
+    color: var(--teal);
+    position: absolute;
+    left: 0.2em;
 }
