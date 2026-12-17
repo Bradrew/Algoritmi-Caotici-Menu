@@ -1,65 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>House Menu</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
-    <body>
-        <header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ristorante de Algoritmi Caotici - House Menu</title>
+    <meta name="description" content="Artisanal, vegetable-forward dishes crafted with love at Pango's House. Explore the house menu of Ristorante de Algoritmi Caotici.">
+
+    <!-- Social sharing preview (Open Graph) -->
+    <meta property="og:title" content="Ristorante de Algoritmi Caotici">
+    <meta property="og:description" content="Artisanal dishes crafted with love and locally sourced ingredients.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/resized/pan_pizza.jpg">
+
+    <!-- Favicon (inline SVG, no extra file needed) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🍝</text></svg>">
+
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar" aria-label="Menu navigation">
+        <div class="nav-inner">
+            <span class="nav-brand">Ristorante de Algoritmi Caotici</span>
+            <div class="nav-buttons">
+                <button id="btn-veg" class="nav-btn veg">Vegetarian Menu</button>
+                <button id="btn-meat" class="nav-btn meat">Meat Dishes</button>
+                <button id="btn-roulette" class="nav-btn roulette" aria-haspopup="dialog">Undecided?</button>
+                <button id="btn-back" class="nav-btn back">Back to Selection</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-overlay" role="dialog" aria-modal="true" aria-label="Menu navigation">
+        <div class="mobile-card">
+            <button id="close-mobile" class="mobile-close" aria-label="Close menu">&times;</button>
+            <button id="mobile-veg" class="mobile-btn veg">Vegetarian Menu</button>
+            <button id="mobile-meat" class="mobile-btn meat">Meat Dishes</button>
+            <button id="mobile-roulette" class="mobile-btn roulette" aria-haspopup="dialog">Undecided?</button>
+            <button id="mobile-back" class="mobile-btn back">Back to Selection</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
             <h1>Ristorante de Algoritmi Caotici at Pango's House</h1>
             <p class="subtitle">(Pronounced: Al Gore eat me - Cow Tea Chee!)</p>
-        </header>
+            <!-- Mobile hamburger toggle (visible only on small screens via CSS).
+                 NOTE: no inline display style here - it would override the
+                 CSS media query in style.css that shows it on mobile. -->
+            <button id="hamburger" aria-label="Open menu">☰</button>
+        </div>
+    </header>
 
-        <section id="restaurant-description">
+    <!-- Selection Page -->
+    <section id="selection" class="selection-page">
+        <div class="selection-inner">
+            <!-- Lorenz attractor — house logo, standalone below the title -->
+            <div class="lorenz-panel">
+                <canvas id="lorenz-canvas" aria-hidden="true"></canvas>
+            </div>
 
-            <span class="color-box color-red"><h2>Our Story</h2>
-            <p>
-                Welcome to <strong>Ristorante de Algoritmi Caotici</strong> at <strong>Pango's House!</strong> We serve artisanal dishes crafted with love,
-            using locally sourced ingredients for every meal.
-            </p>
-            <p> 
-            Founded by a proud graduate from The Oregon State University, our grand vision sought developing dishes that would encourage eating more vegetables. 
-            We took a high aim for a healthier lifestyle and environmentally conscious behaviors. Drawing inspiration from dishes around the world with trial and 
-            error and a hint of imagination, we have come to rest on dishes that give a taste of global diversity while retaining a comforting familiarity. I hope 
-            you’ll enjoy eating these dishes as much as I enjoy making them!
-            </p>
-            </span>
+            <!-- Restaurant Description -->
+            <section id="restaurant-desc" class="restaurant-desc" aria-label="About the restaurant">
+                <div class="color-box color-red">
+                    <h3>Our Story</h3>
+                    <p>Welcome to <strong>Ristorante de Algoritmi Caotici</strong> at <strong>Pango's House!</strong> We serve artisanal dishes crafted with love, using locally sourced ingredients for every meal.</p>
+                    <p>Founded by a proud graduate from The Oregon State University, our grand vision sought developing dishes that would encourage eating more vegetables. Drawing inspiration from dishes around the world with trial and error and a hint of imagination, we have come to rest on dishes that give a taste of global diversity while retaining a comforting familiarity.</p>
+                </div>
 
-            <span class="color-box color-blue">
-            <h2>A Word from the Kitchen</h2>
-            <p>
-                Here at Ristorante de Algoritmi Caotici, we strongly believe that meat consumption is not necessary for high quality cuisine. 
-                Thus we craft each of our menu items with great attention to detail, while organically sourcing at least 90% of the ingredients. 
-                As an important part of supporting our society, 
-                we pledge to remain socially responsible in sourcing our supply chains, including considering our carbon footprint and fair labor agreements. 
-                When you eat a meal at Ristorante de Algoritmi Caotici, you can sleep easy knowing that you contributed to reducing society’s obscene carbon footprint. 
-                Enjoy the culinary experience, and remember, the best meals are often the ones you enjoy with the best company!
-            </p>
-            </span>
+                <div class="color-box color-blue">
+                    <h3>A Word from the Kitchen</h3>
+                    <p>Here at Ristorante de Algoritmi Caotici, we strongly believe that high quality cuisine should be accessible to everyone. We craft each of our menu items with great attention to detail, while organically sourcing most of our ingredients and supporting producers with sustainable practices.</p>
+                </div>
 
-            <span class="color-box color-yellow">
-            <h2>Large Groups (> 4 people)</h2>
-            <p>
-                Unfortunately in our small industrial kitchen, we are unable to accomodate all options listed here 
-                for groups over 4 people. Please don't let this discourage you, let your party size be known with ample lead time, 
-                and we will make accomodations wherever possible. We look forward to hosting you! 
-            </p>
-            <p>
-                Holds no political affiliations &middot Equal Opportunity Employer &middot Women's rights advocate 
-                &middot Human rights advocate &middot Believes in Science &middot Climate Pledge participant 
-            </p>
-            </span>
+                <div class="color-box color-yellow">
+                    <h3>Large Groups (&gt; 4 people)</h3>
+                    <p>Unfortunately in our small industrial kitchen, we are unable to accommodate all options listed here for groups over 4 people. Please don't let this discourage you, let your party size be known with ample lead time, and we will make accommodations wherever possible.</p>
+                </div>
 
-        </section>
+                <button id="view-menu-btn" class="view-menu-btn">View Full Menu →</button>
+            </section>
 
-        <main id="menu" class="menu-container"></main>
+            <!-- Selection Hero -->
+            <div id="selection-hero" class="selection-hero">
+                <h2>Welcome to Our Restaurant</h2>
+                <p class="hero-tagline">Artisanal dishes crafted with love and locally sourced ingredients</p>
 
-        <footer>
-            <p>© 2025 Pango's House - No refunds.</p>
-        </footer>
+                <div class="hero-cards">
+                    <button id="card-veg" class="selection-card veg">
+                        <h3>Vegetarian Dishes</h3>
+                        <p>Explore our plant-based creations inspired by global cuisines</p>
+                    </button>
 
-        <script src="script.js"></script>
-    </body>
+                    <button id="card-meat" class="selection-card meat">
+                        <h3>Meat Dishes</h3>
+                        <p>Discover our specialty selections (expanding soon)</p>
+                    </button>
+                </div>
+
+                <button id="feed-me-btn" class="feed-me-btn" aria-haspopup="dialog">Trouble Deciding? Click me!</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Container -->
+    <main id="menu-container" class="menu-container">
+        <!-- Content injected via JavaScript -->
+    </main>
+
+    <!-- Pango's Special — secret dish, reachable only via the #pango hash.
+         Linked from nowhere on purpose; the URL is the invitation. -->
+    <section id="pango-page" class="pango-page" aria-label="Pango's Special">
+        <div class="pango-card">
+            <p class="pango-kicker">Off-menu &middot; Not for sale (probably)</p>
+            <div class="pango-art" aria-hidden="true">
+                <svg viewBox="0 0 200 210" focusable="false">
+                    <path d="M72 60 L58 12 L96 34 Z" fill="currentColor"/>
+                    <path d="M128 60 L142 12 L104 34 Z" fill="currentColor"/>
+                    <circle cx="100" cy="70" r="34" fill="currentColor"/>
+                    <path d="M74 90 C56 126 46 170 64 196 L136 196 C154 170 144 126 126 90 Q100 114 74 90 Z" fill="currentColor"/>
+                    <path d="M138 190 Q176 184 166 154" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+                    <ellipse cx="87" cy="66" rx="4.5" ry="7" fill="#FBE5BE"/>
+                    <ellipse cx="113" cy="66" rx="4.5" ry="7" fill="#FBE5BE"/>
+                    <path d="M95 79 L105 79 L100 86 Z" fill="#FBE5BE"/>
+                </svg>
+            </div>
+            <h1 class="pango-dish-name">Pango's Special</h1>
+            <p class="pango-price">Warm | Judgmental</p>
+            <p class="pango-desc">Not on any menu. Not for sale — probably. What the cat sits upon is seasoned; what the cat looks at is blessed. The chef points at you.</p>
+            <button id="pango-back" class="go-back-btn" type="button">Return to Selection</button>
+        </div>
+    </section>
+
+    <!-- Feed Me roulette overlay -->
+    <div id="roulette-overlay" class="roulette-overlay" role="dialog" aria-modal="true" aria-labelledby="roulette-label" hidden>
+        <div class="roulette-card">
+            <p id="roulette-label" class="roulette-kicker">The chaotic algorithms are deciding...</p>
+            <div id="roulette-name" class="roulette-name" aria-live="polite">&nbsp;</div>
+            <p id="roulette-category" class="roulette-category"></p>
+            <p id="roulette-spice" class="spice-inline" aria-hidden="true"></p>
+            <div id="roulette-details" class="roulette-details" hidden>
+                <img id="roulette-img" class="roulette-img" alt="" hidden>
+                <p id="roulette-desc" class="roulette-desc"></p>
+                <div class="roulette-actions">
+                    <button id="roulette-go" class="roulette-btn go">Show me on the menu →</button>
+                    <button id="roulette-again" class="roulette-btn again">Spin again</button>
+                    <button id="roulette-close" class="roulette-btn close">Close</button>
+                </div>
+            </div>
+            <!-- Easter egg: from the 3rd spin of the visit, Pango weighs in -->
+            <div id="pango-approval" class="pango-approval" hidden>
+                <span class="pango-approval-cat" aria-hidden="true">
+                    <svg viewBox="0 0 200 210" focusable="false">
+                        <path d="M72 60 L58 12 L96 34 Z" fill="currentColor"/>
+                        <path d="M128 60 L142 12 L104 34 Z" fill="currentColor"/>
+                        <circle cx="100" cy="70" r="34" fill="currentColor"/>
+                        <path d="M74 90 C56 126 46 170 64 196 L136 196 C154 170 144 126 126 90 Q100 114 74 90 Z" fill="currentColor"/>
+                        <path d="M138 190 Q176 184 166 154" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+                        <ellipse cx="87" cy="66" rx="4.5" ry="7" fill="#FBE5BE"/>
+                        <ellipse cx="113" cy="66" rx="4.5" ry="7" fill="#FBE5BE"/>
+                        <path d="M95 79 L105 79 L100 86 Z" fill="#FBE5BE"/>
+                    </svg>
+                </span>
+                <p id="pango-verdict" class="pango-verdict"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wine pairing overlay -->
+    <div id="pairing-overlay" class="pairing-overlay" role="dialog" aria-modal="true" aria-labelledby="pairing-dish" hidden>
+        <div class="pairing-card">
+            <p id="pairing-source" class="pairing-source"></p>
+            <h2 id="pairing-dish" class="pairing-dish"></h2>
+            <div class="pairing-body">
+                <span id="pairing-type" class="wine-chip"></span>
+                <div class="pairing-text">
+                    <p id="pairing-name" class="pairing-name"></p>
+                    <p id="pairing-spoof" class="pairing-spoof" hidden></p>
+                    <p id="pairing-note" class="pairing-note"></p>
+                </div>
+            </div>
+            <button id="pairing-close" class="pairing-close" type="button">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer — the "No refunds." line is a button: it argues back -->
+    <footer class="site-footer">
+        <button id="footer-refunds" type="button" aria-expanded="false" aria-controls="refund-policy">© 2025 Pango's House - No refunds.</button>
+        <div id="refund-policy" class="refund-policy" hidden>
+            <p class="refund-title">The Unofficial Refund Policy</p>
+            <ul>
+                <li>Refunds are considered part of the chaos.</li>
+                <li>We accept treats, validated parking, and head pats as currency.</li>
+                <li>All complaints are personally processed by Pango, who has opinions but no deadline.</li>
+                <li>Orders arrive in the order the algorithms intended.</li>
+                <li>No substitutions. The cat decided.</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="script.js?v=4"></script>
+</body>
 </html>
